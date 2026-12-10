@@ -8056,8 +8056,9 @@ Taupe Marigold Dusk|8B7E74 9B7998 E3B916|taupe mauve marigold muted earthy`;
       }
       function cpOpenAt(i) {
         if (!(i >= 0 && i < gradStops.length)) return;
-        if (cpOpen !== i) { cpOpen = i; cpAttach(true); }
-        else if (!cpPanel || !cpPanel.isConnected) cpAttach(true);
+        if (cpOpen === i && cpPanel && cpPanel.isConnected) { cpClose(true); return; } /* 🎨 toggles: a second click closes this stop's picker, keeping its draft */
+        cpOpen = i;
+        cpAttach(true);
         if (cpEls) cpEls.sv.focus({ preventScroll: true });
       }
       function cpClose(focusBtn) {
