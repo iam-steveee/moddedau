@@ -21,37 +21,26 @@ This is essentially my personal modification of MAUL's existing work, rather tha
 | Persistent History | Preserve editing history across page reloads. |
 | Autosave & Restoration | Automatically save the current project and restore it when revisiting the page. |
 | Reset to Defaults | Restore the default configuration when needed. |
+| Gradient Collection | 500 distinct gradient presets with unique names and palettes. |
+| Gradient Search | Search through the gradient collection more conveniently. |
 | Gradient Auto Adjust | Automatically adjust gradient settings. |
 | Reverse Gradient | Reverse the direction of a gradient. |
-| Gradient Search | Search for gradients more conveniently. |
 | Improved Gradient Controls | Additional control and customization over gradients. |
-| Independent Colored Name | Configure name coloring separately from the tag's main color. |
-| Expanded Font Continuation | Additional controls for font continuation settings. |
+| Gradient Stop Colour Picker | Interactive colour picker with HEX input, saturation/brightness selection, and hue slider. |
+| Picker State Management | Maintain temporary colour selections independently for each stop, applying them only when confirmed. |
+| Independent Colored Name | Configure name coloring separately from the tag's main color, with an option to use the final gradient stop's HEX automatically. |
+| Expanded Font Continuation | Additional controls and improved handling of font continuation settings. |
 | Original Name Font | Configure the original name font independently. |
+| Improved Defaults | Font continuation removal and colored name enabled by default, with `#00CFFF` as the default name colour. |
 | Dedicated Preview Section | A separate area for viewing the tag preview. |
 | Preview Background Options | Switch between black, white, and transparent backgrounds. |
-| Preview Toggle | Enable or disable the preview. |
+| Preview Toggle & Disclaimer | Enable or disable the preview, with a note explaining that in-game appearance may vary. |
+| Improved Preview Customization | Additional control over how the preview is displayed. |
 | Copy Tag Only | Copy just the generated tag. |
 | Copy Full Configuration | Copy the complete configuration. |
-| Improved Preview Customization | Additional control over how the preview is displayed. |
-| State & History Management | Improved application state handling and history management. |
+| State & History Management | Improved state synchronization, history tracking, and handling of dependent settings. |
 
 These are additions and modifications to the existing project, not claims of originality over MAUL's underlying implementation.
-
-## Latest Update
-
-The biggest changes: a built-in colour picker for every gradient stop, an option that colours your name with the last gradient stop, and new defaults (Remove Font Continuation and Colored Name on, name colour `#00CFFF`).
-
-| Feature | Previous Version | Updated Version |
-|---|---|---|
-| Gradient Stop Colour Picker | HEX field and the browser's native colour input | Open Colour Picker (🎨) beside ▲ ▼ ✕ with HEX input, saturation/brightness square, hue slider, Select Colour and Close |
-| Picker State | — | One picker open at a time; each stop keeps its unapplied draft, which never reaches the tag, outputs, autosave or history until Select Colour |
-| Picker Defaults | — | Stop 1's picker opens on load, synced to its current HEX (also after restoring a saved project) |
-| Color Name | "Colored name" section, independent name colour | Renamed to "Color Name"; new "Select the Last Stop's HEX as Name Colour" option (on by default) that locks Colored Name on and follows the final stop |
-| Defaults | Font Continuation and Colored Name off, name colour `#98FB98` | Remove Font Continuation on, Colored Name on, name colour `#00CFFF` |
-| Preview | Preview box | Adds a short note that the preview is approximate |
-| Undo/Redo | Checkbox toggles could record two history entries | Each toggle records one entry after dependent settings sync; an applied picker colour is one entry |
-| Gradient Collection | 500 presets | Unchanged: verified 500 presets with unique names and palettes |
 
 ## Credits
 
