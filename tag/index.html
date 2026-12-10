@@ -3759,6 +3759,24 @@ body.maul-theme.maul-tags-theme {
 #ntg-visual .tmp-preview-tag,#ntg-visual .tmp-preview-name{display:inline!important;float:none;white-space:inherit}
 @media(max-width:700px){.slt-pv-bar{grid-template-columns:1fr}.slt-pv-name input{max-width:none}.slt-pv-stage{padding:10px 12px}}
 </style>
+<style id="slt-cp-css">
+.slt-pv-disclaimer{margin:8px 4px 0;font-size:.82em;opacity:.72;line-height:1.4}
+.gen-stop .cp-panel{grid-column:1/-1;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(0,0,0,.28);opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+.cp-panel.cp-in{opacity:1;transform:none}
+.cp-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.cp-swatch{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.3);flex:none}
+.cp-hex{flex:1;min-width:0;font-family:monospace;text-transform:uppercase}
+.cp-hex[aria-invalid="true"]{outline:2px solid #ff5c5c}
+.cp-sv{position:relative;height:180px;border-radius:10px;cursor:crosshair;touch-action:none;background-image:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0))}
+.cp-sv:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cp-knob{position:absolute;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 1px 4px rgba(0,0,0,.5);transform:translate(-50%,-50%);pointer-events:none}
+.cp-hue{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:12px 0;border-radius:8px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);touch-action:none}
+.cp-hue::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #333;cursor:pointer}
+.cp-hue::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #333;cursor:pointer}
+.cp-btns{display:flex;gap:8px;flex-wrap:wrap}.cp-btns .copy-btn{flex:1}
+.ntg-cp[aria-expanded="true"]{outline:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){.gen-stop .cp-panel{transition:none}}
+</style>
 </head>
 
   <body class="maul-theme maul-tags-theme">
@@ -4249,7 +4267,7 @@ body.maul-theme.maul-tags-theme {
                 <h4 style="margin-top: 0">Font continuation</h4>
                 <div class="gen-controls">
                   <div class="field">
-                    <label><input type="checkbox" id="ntg-trail-enabled" />Remove Font Continuation</label>
+                    <label><input type="checkbox" id="ntg-trail-enabled" checked />Remove Font Continuation</label>
                   </div>
                 </div>
                 <p class="slt-hint" id="ntg-trail-note">Removes the final &lt;/font&gt; so the tag's font carries into the in-game name. It only has an effect when a font other than Default Font is selected.</p>
@@ -4262,14 +4280,17 @@ body.maul-theme.maul-tags-theme {
                   </div>
                 </div>
                 <p class="slt-hint" id="ntg-name-font-note">Gives your original in-game player name its own font, independent of the tag font. Default Font adds no override.</p>
-                <h4 style="margin-top: 14px">Colored name</h4>
+                <h4 style="margin-top: 14px">Color Name</h4>
+                <div class="gen-controls"><div class="field"><label><input type="checkbox" id="ntg-laststop-name" checked />Select the Last Stop's HEX as Name Colour</label></div></div>
+                <input type="hidden" id="ntg-laststop-manual" value="1|#00CFFF" />
                 <div class="gen-controls">
-                  <div class="field"><label><input type="checkbox" id="ntg-colored-name" />Colored Name</label></div>
+                  <div class="field"><label><input type="checkbox" id="ntg-colored-name" checked />Colored Name</label></div>
                   <div class="field"><label for="ntg-trail-hex">Name color</label>
-                    <input type="text" id="ntg-trail-hex" value="#98FB98" maxlength="7" size="8" autocomplete="off" disabled />
-                    <input type="color" id="ntg-trail-color" value="#98FB98" aria-label="Name color picker" disabled /></div>
+                    <input type="text" id="ntg-trail-hex" value="#00CFFF" maxlength="7" size="8" autocomplete="off" />
+                    <input type="color" id="ntg-trail-color" value="#00CFFF" aria-label="Name color picker" /></div>
                 </div>
                 <p class="slt-hint" id="ntg-colorname-note">Adds an open &lt;color&gt; tag after your tag so the in-game name is drawn in this color. Independent of Font Continuation.</p>
+                <p class="slt-hint" id="ntg-laststop-note" role="status" aria-live="polite">Colored Name is enabled automatically because it uses the HEX value of your last gradient stop. To control it manually, disable &quot;Select the Last Stop's HEX as Name Colour&quot;.</p>
               </div>
                 </div>
 
@@ -4547,6 +4568,7 @@ body.maul-theme.maul-tags-theme {
             </div>
             <div class="slt-pv-stage" id="slt-pv-stage" data-bg="default"><div class="slt-pv-cap">Full in-game preview</div>
               <div id="ntg-visual" aria-live="polite" style="font-size: 1.3em; line-height: 1.2"></div></div>
+            <p class="slt-hint slt-pv-disclaimer">Preview is an approximate visualization of how your tag may appear in-game. Actual appearance can vary depending on the game, fonts, rendering, and formatting behavior.</p>
           </section>
 
             <div class="gen-output">
@@ -7906,6 +7928,151 @@ Taupe Marigold Dusk|8B7E74 9B7998 E3B916|taupe mauve marigold muted earthy`;
         if (iconEmpty) iconEmpty.hidden = visibleGroups !== 0;
       }
 
+      /* ===== Last-stop name colour (mirrors the Font Continuation auto-dependency pattern) ===== */
+      var lastStopEl, lastStopMemo, lastStopNote;
+      document.getElementById("ntg-laststop-name")?.addEventListener("change", () => render());
+      function syncLastStopName() {
+        lastStopEl = lastStopEl || document.getElementById("ntg-laststop-name");
+        lastStopMemo = lastStopMemo || document.getElementById("ntg-laststop-manual");
+        lastStopNote = lastStopNote || document.getElementById("ntg-laststop-note");
+        if (!lastStopEl || !lastStopMemo || !coloredNameEl || !trailHexInput) return;
+        const auto = lastStopEl.checked;
+        if (auto) {
+          if (lastStopMemo.value === "") lastStopMemo.value = (coloredNameEl.checked ? "1" : "0") + "|" + (isCompleteHex(trailHexInput.value) ? normHex(trailHexInput.value, true) : "#00CFFF");
+          const h = normHex(gradStops[gradStops.length - 1], true);
+          coloredNameEl.checked = true;
+          trailHexInput.value = h;
+          if (trailColorInput) trailColorInput.value = h;
+        } else if (lastStopMemo.value !== "") {
+          const [c, h] = lastStopMemo.value.split("|");
+          coloredNameEl.checked = c === "1";
+          if (/^#[0-9A-F]{6}$/i.test(h || "")) { trailHexInput.value = h.toUpperCase(); if (trailColorInput) trailColorInput.value = h.toUpperCase(); }
+          lastStopMemo.value = "";
+        }
+        coloredNameEl.disabled = auto;
+        if (lastStopNote) lastStopNote.hidden = !auto;
+        if (auto) coloredNameEl.setAttribute("aria-describedby", "ntg-laststop-note"); else coloredNameEl.removeAttribute("aria-describedby");
+      }
+
+      /* ===== Gradient stop colour picker: one panel, per-stop uncommitted drafts, commits only on Select Colour ===== */
+      var cpOpen = 0, cpTemp = [], cpPanel = null, cpEls = null;
+      function cpHex(v) { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(v || "").trim()); if (!m) return null; let x = m[1]; if (x.length === 3) x = x.replace(/./g, "$&$&"); return "#" + x.toUpperCase(); }
+      function cpHsv2Hex(h, s, v) {
+        const f = (n) => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); };
+        return "#" + [f(5), f(3), f(1)].map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+      }
+      function cpHex2Hsv(hex, keepH) {
+        const n = parseInt(hex.slice(1), 16), r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+        const M = Math.max(r, g, b), d = M - Math.min(r, g, b);
+        let h = keepH || 0;
+        if (d) { h = M === r ? ((g - b) / d) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+        return { h, s: M ? d / M : 0, v: M };
+      }
+      function cpDraft(i) {
+        const base = normHex(gradStops[i], true);
+        const t = cpTemp[i];
+        if (t && t.base === base) return t;
+        return (cpTemp[i] = Object.assign({ base, hex: base }, cpHex2Hsv(base)));
+      }
+      function cpBuild() {
+        if (cpPanel) return;
+        cpPanel = document.createElement("div");
+        cpPanel.className = "cp-panel";
+        cpPanel.id = "ntg-cp-panel";
+        cpPanel.setAttribute("role", "group");
+        cpPanel.innerHTML = '<div class="cp-top"><span class="cp-swatch" aria-hidden="true"></span><input type="text" class="cp-hex" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="HEX colour"></div>' +
+          '<div class="cp-sv" tabindex="0" role="slider" aria-label="Saturation and brightness" aria-valuemin="0" aria-valuemax="100"><div class="cp-knob"></div></div>' +
+          '<input type="range" class="cp-hue" min="0" max="360" step="1" aria-label="Hue">' +
+          '<div class="cp-btns"><button type="button" class="copy-btn cp-ok">Select Colour</button><button type="button" class="copy-btn cp-close">Close</button></div>';
+        const q = (c) => cpPanel.querySelector(c);
+        cpEls = { sw: q(".cp-swatch"), hex: q(".cp-hex"), sv: q(".cp-sv"), knob: q(".cp-knob"), hue: q(".cp-hue") };
+        ["input", "change", "focusout", "keydown"].forEach((t) => cpPanel.addEventListener(t, (e) => { if (t !== "keydown" || e.key === "Escape") e.stopPropagation(); }));
+        cpEls.hex.addEventListener("input", () => {
+          const t = cpDraft(cpOpen), h = cpHex(cpEls.hex.value);
+          cpEls.hex.setAttribute("aria-invalid", h ? "false" : "true");
+          if (!h) return;
+          Object.assign(t, cpHex2Hsv(h, t.h), { hex: h });
+          cpPaint(false);
+        });
+        cpEls.hex.addEventListener("blur", () => { cpEls.hex.value = cpDraft(cpOpen).hex; cpEls.hex.setAttribute("aria-invalid", "false"); });
+        cpEls.hue.addEventListener("input", () => { const t = cpDraft(cpOpen); t.h = +cpEls.hue.value; t.hex = cpHsv2Hex(t.h, t.s, t.v); cpPaint(true); });
+        const svSet = (e) => {
+          const r = cpEls.sv.getBoundingClientRect(), t = cpDraft(cpOpen);
+          t.s = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+          t.v = 1 - Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+          t.hex = cpHsv2Hex(t.h, t.s, t.v);
+          cpPaint(true);
+        };
+        cpEls.sv.addEventListener("pointerdown", (e) => { e.preventDefault(); cpEls.sv.focus(); cpEls.sv.setPointerCapture(e.pointerId); svSet(e); });
+        cpEls.sv.addEventListener("pointermove", (e) => { if (cpEls.sv.hasPointerCapture(e.pointerId)) svSet(e); });
+        cpEls.sv.addEventListener("keydown", (e) => {
+          const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+          if (!d) return;
+          e.preventDefault();
+          const t = cpDraft(cpOpen), st = e.shiftKey ? 0.1 : 0.01;
+          t.s = Math.min(1, Math.max(0, t.s + d[0] * st));
+          t.v = Math.min(1, Math.max(0, t.v + d[1] * st));
+          t.hex = cpHsv2Hex(t.h, t.s, t.v);
+          cpPaint(true);
+        });
+        cpPanel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); cpClose(true); } });
+        q(".cp-close").addEventListener("click", () => cpClose(true));
+        q(".cp-ok").addEventListener("click", () => {
+          const i = cpOpen, t = cpDraft(i), row = stopsEl.children[i];
+          gradStops[i] = t.hex;
+          cpTemp[i] = null;
+          if (row) { row.querySelector('input[type="text"]').value = t.hex; row.querySelector('input[type="color"]').value = t.hex; }
+          cpClose(true);
+          updateGradPreview();
+          render(); /* the generator's click listener then records one undo entry and autosaves */
+        });
+      }
+      function cpPaint(syncHex) {
+        const t = cpDraft(cpOpen);
+        cpEls.sv.style.backgroundColor = `hsl(${t.h},100%,50%)`;
+        cpEls.knob.style.left = t.s * 100 + "%";
+        cpEls.knob.style.top = (1 - t.v) * 100 + "%";
+        cpEls.knob.style.background = t.hex;
+        cpEls.sw.style.background = t.hex;
+        if (+cpEls.hue.value !== Math.round(t.h)) cpEls.hue.value = String(Math.round(t.h));
+        if (syncHex) { cpEls.hex.value = t.hex; cpEls.hex.setAttribute("aria-invalid", "false"); }
+        cpEls.sv.setAttribute("aria-valuetext", `${t.hex}, saturation ${Math.round(t.s * 100)}%, brightness ${Math.round(t.v * 100)}%`);
+      }
+      function cpAttach(animate) {
+        if (typeof cpOpen !== "number" || !stopsEl || !Array.isArray(gradStops)) return;
+        stopsEl.querySelectorAll(".ntg-cp").forEach((b) => b.setAttribute("aria-expanded", String(+b.dataset.idx === cpOpen)));
+        if (cpOpen < 0 || cpOpen >= gradStops.length) { cpOpen = -1; if (cpPanel) cpPanel.remove(); return; }
+        cpBuild();
+        const row = stopsEl.children[cpOpen];
+        if (!row) return;
+        cpPanel.setAttribute("aria-label", `Colour picker for stop ${cpOpen + 1}`);
+        const btn = row.querySelector(".ntg-cp");
+        if (btn) btn.setAttribute("aria-controls", "ntg-cp-panel");
+        const moved = cpPanel.parentNode !== row;
+        if (moved) row.appendChild(cpPanel);
+        cpPaint(true);
+        if (moved && animate) { cpPanel.classList.remove("cp-in"); void cpPanel.offsetWidth; }
+        cpPanel.classList.add("cp-in");
+      }
+      function cpOpenAt(i) {
+        if (!(i >= 0 && i < gradStops.length)) return;
+        if (cpOpen !== i) { cpOpen = i; cpAttach(true); }
+        else if (!cpPanel || !cpPanel.isConnected) cpAttach(true);
+        if (cpEls) cpEls.sv.focus({ preventScroll: true });
+      }
+      function cpClose(focusBtn) {
+        const i = cpOpen;
+        cpOpen = -1;
+        if (cpPanel) cpPanel.remove();
+        cpAttach(false);
+        if (focusBtn) stopsEl.querySelector(`.ntg-cp[data-idx="${i}"]`)?.focus({ preventScroll: true });
+      }
+      function cpMove(from, to) {
+        if (to < 0) { cpTemp.splice(from, 1); if (cpOpen === from) cpOpen = -1; else if (cpOpen > from) cpOpen--; return; }
+        [cpTemp[from], cpTemp[to]] = [cpTemp[to], cpTemp[from]];
+        if (cpOpen === from) cpOpen = to; else if (cpOpen === to) cpOpen = from;
+      }
+
       function renderStopRows() {
         gradStopPositions = normalizeStopPositions(gradStops.length);
         stopsEl.innerHTML = "";
@@ -7936,6 +8103,7 @@ Taupe Marigold Dusk|8B7E74 9B7998 E3B916|taupe mauve marigold muted earthy`;
               <input type="range" min="0" max="100" step="1" value="${position}" aria-label="Position for stop ${idx + 1}">
             </div>
             <div class="row-btns">
+              <button class="copy-btn ntg-cp" data-idx="${idx}" title="Open Colour Picker" aria-label="Open Colour Picker for stop ${idx + 1}" aria-expanded="false" type="button">🎨</button>
               <button class="copy-btn ntg-up" data-idx="${idx}" title="Up" type="button">▲</button>
               <button class="copy-btn ntg-down" data-idx="${idx}" title="Down" type="button">▼</button>
               <button class="copy-btn ntg-del" data-idx="${idx}" title="Remove" type="button">✕</button>
@@ -7944,6 +8112,7 @@ Taupe Marigold Dusk|8B7E74 9B7998 E3B916|taupe mauve marigold muted earthy`;
           stopsEl.appendChild(row);
         });
         updateGradPreview();
+        cpAttach(false);
       }
 
       function updateGradPreview() {
@@ -7997,18 +8166,22 @@ Taupe Marigold Dusk|8B7E74 9B7998 E3B916|taupe mauve marigold muted earthy`;
 
       stopsEl.addEventListener("click", (e) => {
         const btn = e.target.closest("button");
-        if (!btn) return;
+        if (!btn || btn.closest(".cp-panel")) return;
         const i = parseInt(btn.dataset.idx, 10);
+        if (btn.classList.contains("ntg-cp")) { cpOpenAt(i); return; }
         if (btn.classList.contains("ntg-del") && gradStops.length > 2) {
+          cpMove(i, -1);
           gradStops.splice(i, 1);
           gradStopPositions.splice(i, 1);
         } else if (btn.classList.contains("ntg-up") && i > 0) {
+          cpMove(i, i - 1);
           [gradStops[i - 1], gradStops[i]] = [gradStops[i], gradStops[i - 1]];
           [gradStopPositions[i - 1], gradStopPositions[i]] = [
             gradStopPositions[i],
             gradStopPositions[i - 1]
           ];
         } else if (btn.classList.contains("ntg-down") && i < gradStops.length - 1) {
+          cpMove(i, i + 1);
           [gradStops[i + 1], gradStops[i]] = [gradStops[i], gradStops[i + 1]];
           [gradStopPositions[i + 1], gradStopPositions[i]] = [
             gradStopPositions[i],
@@ -9021,9 +9194,9 @@ LowerText:
           /* open (unclosed) font for the original player name; skipped when it would only repeat the tag's own open font */
           exportTagText += `<font="${nameFontName}">`;
         }
-        if (coloredNameEl && trailHexInput) { trailHexInput.disabled = trailColorInput.disabled = !coloredNameEl.checked; }
+        if (coloredNameEl && trailHexInput) { trailHexInput.disabled = trailColorInput.disabled = !coloredNameEl.checked || !!(lastStopEl && lastStopEl.checked); }
         if (["ehr", "tone", "toho"].includes(mod) && coloredNameEl && coloredNameEl.checked) {
-          const nc = isCompleteHex(trailHexInput.value) ? normHex(trailHexInput.value, true) : "#98FB98";
+          const nc = isCompleteHex(trailHexInput.value) ? normHex(trailHexInput.value, true) : "#00CFFF";
           exportTagText += `<color=${nc}>`;
         }
 
@@ -9090,6 +9263,7 @@ LowerText:
       }
 
       function render() {
+        syncLastStopName();
         const { baseTagText, exportTagText, payload } = buildOutputs();
         const mod = currentMod();
 
@@ -9382,10 +9556,11 @@ LowerText:
         sltButtons();
         sltStatus(restored ? "Restored your last session" : "Autosave on");
         applyPresetSearch();
+        cpAttach(true);
         const gen = sltEl("name-tag-generator");
         gen.addEventListener("input", () => sltQueue(700));
         gen.addEventListener("change", () => { if (!sltBusy) sltCommit(); });
-        gen.addEventListener("click", () => { if (!sltBusy) sltCommit(); });
+        gen.addEventListener("click", (e) => { if (!sltBusy && !e.target.matches?.('input[type="checkbox"], input[type="radio"]')) sltCommit(); }); /* toggles commit once, on change, after dependent settings sync */
         sltEl("slt-undo").addEventListener("click", sltUndo);
         sltEl("slt-redo").addEventListener("click", sltRedo);
         sltEl("slt-reset").addEventListener("click", sltReset);

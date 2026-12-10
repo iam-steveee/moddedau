@@ -38,6 +38,21 @@ This is essentially my personal modification of MAUL's existing work, rather tha
 
 These are additions and modifications to the existing project, not claims of originality over MAUL's underlying implementation.
 
+## Latest Update
+
+The biggest changes: a built-in colour picker for every gradient stop, an option that colours your name with the last gradient stop, and new defaults (Remove Font Continuation and Colored Name on, name colour `#00CFFF`).
+
+| Feature | Previous Version | Updated Version |
+|---|---|---|
+| Gradient Stop Colour Picker | HEX field and the browser's native colour input | Open Colour Picker (🎨) beside ▲ ▼ ✕ with HEX input, saturation/brightness square, hue slider, Select Colour and Close |
+| Picker State | — | One picker open at a time; each stop keeps its unapplied draft, which never reaches the tag, outputs, autosave or history until Select Colour |
+| Picker Defaults | — | Stop 1's picker opens on load, synced to its current HEX (also after restoring a saved project) |
+| Color Name | "Colored name" section, independent name colour | Renamed to "Color Name"; new "Select the Last Stop's HEX as Name Colour" option (on by default) that locks Colored Name on and follows the final stop |
+| Defaults | Font Continuation and Colored Name off, name colour `#98FB98` | Remove Font Continuation on, Colored Name on, name colour `#00CFFF` |
+| Preview | Preview box | Adds a short note that the preview is approximate |
+| Undo/Redo | Checkbox toggles could record two history entries | Each toggle records one entry after dependent settings sync; an applied picker colour is one entry |
+| Gradient Collection | 500 presets | Unchanged: verified 500 presets with unique names and palettes |
+
 ## Credits
 
 **MAUL deserves credit for the original work.**
