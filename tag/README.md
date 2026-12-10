@@ -1,36 +1,65 @@
 # Steve's Lobby Tag
 
-A personal take on the Modded Among Us Lobby Tag Generator.
+A personal modification of MAUL's Lobby Tag Generator.
 
-🔗 **Live Website:** https://iam-steveee.github.io/moddedau/tag
+**Website:** https://iam-steveee.github.io/moddedau/tag  
+**Original Project:** https://moddedamong.us/tags.html
 
 ## About
 
-This project is **not entirely original**. Its design and much of its foundational code were inspired by [MAUL's Lobby Tag Generator](https://moddedamong.us/tags.html).
+This is **not an entirely original project**. The design, concept, and much of the foundational code come from MAUL's Lobby Tag Generator.
 
-I wanted to create my own version, experiment with the existing concept, and make something that better suited my personal preferences.
+I made my own version through vibecoding, modifying the existing code, fixing bugs, and adding features that I personally wanted to have.
 
-Built through vibecoding, with my own modifications, bug fixes, improvements, and additional features that I wanted to see.
+This is essentially my personal modification of MAUL's existing work, rather than something built entirely from scratch.
 
-It's essentially my personal take on an already great project, with a few changes and ideas of my own.
+## Here's What I Added and Changed
 
-## Credits & Thanks
+| Feature | Description |
+|---|---|
+| Undo & Redo | Revert or restore previous changes while editing. |
+| Persistent History | Preserve editing history across page reloads. |
+| Autosave & Restoration | Automatically save the current project and restore it when revisiting the page. |
+| Reset to Defaults | Restore the default configuration when needed. |
+| Gradient Auto Adjust | Automatically adjust gradient settings. |
+| Reverse Gradient | Reverse the direction of a gradient. |
+| Gradient Search | Search for gradients more conveniently. |
+| Improved Gradient Controls | Additional control and customization over gradients. |
+| Independent Colored Name | Configure name coloring separately from the tag's main color. |
+| Expanded Font Continuation | Additional controls for font continuation settings. |
+| Original Name Font | Configure the original name font independently. |
+| Dedicated Preview Section | A separate area for viewing the tag preview. |
+| Preview Background Options | Switch between black, white, and transparent backgrounds. |
+| Preview Toggle | Enable or disable the preview. |
+| Copy Tag Only | Copy just the generated tag. |
+| Copy Full Configuration | Copy the complete configuration. |
+| Improved Preview Customization | Additional control over how the preview is displayed. |
+| State & History Management | Improved application state handling and history management. |
 
-Huge thanks to **MAUL** for the original inspiration and for helping me learn, experiment, and make cool websites.
+These are additions and modifications to the existing project, not claims of originality over MAUL's underlying implementation.
 
-Their work gave me a foundation to build upon, and I genuinely appreciate the inspiration behind this project.
+## Credits
 
-- **Original inspiration:** [MAUL Lobby Tag Generator](https://moddedamong.us/tags.html)
-- **My version:** [Steve's Lobby Tag](https://iam-steveee.github.io/moddedau/tag)
+**MAUL deserves credit for the original work.**
+
+- Original website: https://moddedamong.us/tags.html
+- Original repository: https://github.com/Sarhadactyl/MAULweb
+- My modified version: https://github.com/iam-steveee/moddedau/tree/main/tag
+
+Thanks to MAUL for the inspiration and for helping me learn, experiment, and make cool websites.
+
+I appreciate the work that went into the original project and the foundation it provided for my modifications.
 
 ## Disclaimer
 
-This project is an independently modified version inspired by an existing website. The original concept, design inspiration, and much of the foundational code come from MAUL.
+This is a personal project intended for my own use and experimentation.
 
-My contributions primarily consist of modifications, bug fixes, personal improvements, and additional features.
+**It is not intended for commercial use, sale, or monetization.**
 
-All credit for the original work and inspiration belongs to its respective creators.
+The original design and foundational implementation belong to their respective creators. My version contains personal modifications, bug fixes, and additional functionality.
+
+Please refer to the original MAUL project for its own licensing and usage terms.
 
 ---
 
-*Made by Steve, with a little vibecoding and a lot of tweaking.*
+*Personal project by Steve. Built through experimentation, modifications, and vibecoding.*
