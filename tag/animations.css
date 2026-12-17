@@ -1,0 +1,25 @@
+/* Category reveal */
+html.slt-anim #name-tag-generator { overflow-x: clip; }
+html.slt-anim.slt-intro #name-tag-generator { animation: none; }
+.slt-pre { opacity: 0; }
+/* Typewriter: real text stays in the DOM, the typed copy is painted over it */
+.slt-typing { position: relative; color: transparent !important; }
+.slt-typing * { color: transparent !important; }
+.slt-typing::after {
+  content: attr(data-slt-typed);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  box-sizing: border-box;
+  color: var(--slt-ink);
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* Images */
+img.slt-img { opacity: 0; }
+img.slt-img.slt-img-in { opacity: 1; transition: opacity .65s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slt-pre, img.slt-img { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
