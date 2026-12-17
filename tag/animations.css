@@ -23,3 +23,6 @@ img.slt-img.slt-img-in { opacity: 1; transition: opacity .65s ease; }
 @media (prefers-reduced-motion: reduce) {
   .slt-pre, img.slt-img { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* Static help text typing */
+.slt-t-rest { color: transparent; }

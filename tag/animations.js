@@ -5,7 +5,7 @@ if (reduced.matches || !('IntersectionObserver' in window)) return;
 const root = document.documentElement;
 root.classList.add('slt-anim');
 
-const DESC = '.section-subtitle, p.slt-hint:not(#ntg-name-note):not(#slt-gen-count), #ntg-gradient-search-info';
+const DESC = '.section-subtitle, p.slt-hint:not(#ntg-name-note):not(#slt-gen-count):not(.slt-friend-help p), #ntg-gradient-search-info';
 const states = new Map();
 const clean = el => el.textContent.replace(/\s+/g, ' ').trim();
 
@@ -74,6 +74,63 @@ document.querySelectorAll(DESC).forEach(el => {
   textWatch.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 });
 
+/* ---------- static help text: typed once, when first seen ---------- */
+const blocks = [...document.querySelectorAll('.slt-friend-help > p, .slt-friend-help > ol > li')].map(el => {
+  const parts = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode());) if (n.nodeValue.trim()) parts.push(n);
+  /* every character stays in the layout (just transparent), so wrapping never shifts */
+  return { el, done: false, timer: 0, parts: parts.map(node => {
+    const shown = document.createElement('span'), rest = document.createElement('span');
+    rest.className = 'slt-t-rest';
+    rest.textContent = node.nodeValue;
+    node.replaceWith(shown, rest);
+    return { node, shown, rest, text: node.nodeValue };
+  }) };
+});
+const blockOf = new Map(blocks.map(b => [b.el, b]));
+const pending = [];
+let active = null;
+function endBlock(b) {
+  if (b.done) return;
+  clearTimeout(b.timer);
+  b.done = true;
+  b.parts.forEach(p => { p.shown.replaceWith(p.node); p.rest.remove(); });
+  if (active === b) { active = null; advance(); }
+}
+function advance() {
+  if (active) return;
+  let b;
+  do b = pending.shift(); while (b && b.done);
+  if (!b) return;
+  active = b;
+  const total = b.parts.reduce((n, p) => n + p.text.length, 0);
+  const step = Math.max(1, Math.ceil(total / (Math.min(2200, 300 + total * 5) / 16)));
+  let typed = 0;
+  b.timer = setTimeout(function tick() {
+    typed = Math.min(total, typed + step);
+    let left = typed;
+    b.parts.forEach(p => {
+      const k = Math.max(0, Math.min(p.text.length, left));
+      left -= k;
+      p.shown.textContent = p.text.slice(0, k);
+      p.rest.textContent = p.text.slice(k);
+    });
+    if (typed >= total) endBlock(b); else b.timer = setTimeout(tick, 16);
+  }, 120);
+}
+const blockWatch = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    blockWatch.unobserve(e.target);
+    const b = blockOf.get(e.target);
+    if (b.done) return;
+    if (active && active.el.getBoundingClientRect().bottom < 0) endBlock(active);
+    pending.push(b);
+  });
+  pending.sort((a, b) => (a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1));
+  advance();
+}, { rootMargin: '0px 0px -10% 0px' });
+
 /* ---------- category reveal ---------- */
 const title = document.querySelector('#name-tag-generator > .section-title');
 const subtitle = document.querySelector('#name-tag-generator > .section-subtitle');
@@ -96,6 +153,7 @@ function reveal(cat) {
   catWatch.unobserve(cat);
   const from = count++ % 2 ? -40 : 40;
   const done = () => {
+    blocks.filter(b => cat.contains(b.el)).forEach(b => blockWatch.observe(b.el));
     descsOf(cat).forEach(s => {
       s.waiting = false;
       if (!s.el.hidden) run(s);
@@ -124,7 +182,10 @@ document.addEventListener('focusin', e => {
 /* bottom of page: reveal anything still pending that is on the page */
 const footer = document.querySelector('footer');
 if (footer) new IntersectionObserver(entries => {
-  if (entries[0].isIntersecting) cats.forEach(c => c.getClientRects().length && reveal(c));
+  if (entries[0].isIntersecting) {
+    cats.forEach(c => c.getClientRects().length && reveal(c));
+    blocks.forEach(endBlock);
+  }
 }).observe(footer);
 
 /* ---------- images ---------- */
@@ -149,6 +210,7 @@ reduced.addEventListener?.('change', () => {
   catWatch.disconnect(); imgWatch.disconnect(); textWatch.disconnect();
   cats.forEach(c => c.classList.remove('slt-pre'));
   states.forEach(finish);
+  blocks.forEach(endBlock);
   document.querySelectorAll('img.slt-img').forEach(i => i.classList.remove('slt-img'));
   root.classList.remove('slt-anim');
 });
