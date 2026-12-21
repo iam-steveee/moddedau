@@ -182,6 +182,7 @@ servers.
 ### Gurge (EHR)
 
 - **Regions:** GG US, GG HU
+- **Discord:** [EHR Discord](https://discord.gg/ehr)
 - **GitHub:**
   [EndlessHostRoles](https://github.com/Gurge44/EndlessHostRoles)
 - **Support:** [Patreon](https://patreon.com/EndlessHostRoles)
@@ -189,31 +190,35 @@ servers.
 ### Miniduikboot and GD
 
 - **Regions:** Modded NA, Modded EU, Modded Asia
+- **Discord:** [Mini Discord](https://discord.gg/dAGSgYxpcj)
 - **GitHub:**
   [Mini.RegionInstall](https://github.com/miniduikboot/Mini.RegionInstall)
 - **Sponsor:** [GitHub
   Sponsors](https://github.com/sponsors/miniduikboot)
-- **Website:** [duikbo.at](https://duikbo.at/)
 
 ### MAUL
 
 - **Regions:** MAUL NA, MAUL EU
+- **Discord:** [MAUL Discord](https://discord.gg/maul)
 - **Support:** [Ko-fi](https://ko-fi.com/moddeau)
 
 ### NikoCat233
 
 - **Regions:** Niko NA, Niko Asia
+- **Discord:** [NikoCat233 Discord](https://discord.gg/zQCyCFYmNv)
 - **GitHub:** [NikoCat233](https://github.com/NikoCat233)
 
 ### All Of Us: Among Us Mods
 
 - **Region:** AOU Europe
+- **Discord:** [All Of Us Discord](https://discord.gg/all-of-us-among-us-mods-1333104345906020402)
 - **GitHub:** [All-Of-Us-Mods](https://github.com/All-Of-Us-Mods)
 - **Support:** [Ko-fi](https://ko-fi.com/allofusmods)
 
 ### JarneDEVsys
 
 - **Region:** Jarne’s MEU
+- **Discord:** [Jarne Discord](https://discord.gg/YePzKE4w4t)
 - **GitHub:** [JarneDEVsys](https://github.com/JarneDEVsys)
 - **Support:** [Ko-fi](https://ko-fi.com/jarnemm)
 
